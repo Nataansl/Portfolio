@@ -1,0 +1,913 @@
+/*
+ * Portfólio — "Crônicas do Cavaleiro da Qualidade"
+ * Tema medieval sombrio: preto-carvão, ouro envelhecido, vermelho-bordô e fogo.
+ */
+
+/* ========== Variáveis ========== */
+:root {
+  color-scheme: dark;
+
+  /* Ouro envelhecido (claro → escuro) */
+  --brand-100: #f1e3c0;
+  --brand-400: #c9a45c;
+  --brand-500: #dcbb76;
+  --brand-600: #8a6d3b;
+
+  /* Vermelho e fogo */
+  --blood-500: #8e1b1b;
+  --blood-700: #5c0f10;
+  --ember-500: #e2672b;
+
+  /* Cores de uso geral */
+  --color-primary: var(--brand-400);
+  --color-primary-soft: color-mix(in srgb, var(--brand-400) 14%, transparent);
+  --color-bg: #0b0908;
+  --color-surface: #15110e;
+  --color-surface-hover: #211a14;
+  --color-border: #3b2f22;
+  --color-text: #e9dfcc;
+  --color-text-muted: #a89a84;
+  --shadow-sm: 0 1px 3px rgb(0 0 0 / 60%);
+  --shadow-lg: 0 14px 40px rgb(0 0 0 / 70%), 0 0 24px rgb(201 164 92 / 10%);
+
+  /* Tipografia */
+  --font-family: 'EB Garamond', Garamond, Georgia, serif;
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1.125rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+
+  /* Espaçamento */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-full: 9999px;
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --header-height: 4.5rem;
+}
+
+/* ========== Base ========== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+/* Textura de pedra escura (ruído SVG, sem imagem externa). */
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(ellipse at top, rgb(142 27 27 / 10%), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--blood-700);
+  color: var(--brand-100);
+}
+
+/* ========== Componentes reutilizáveis ========== */
+
+/* Moldura ornamentada dourada (cantos em losango). */
+.frame {
+  position: relative;
+  border: 1px solid var(--brand-600);
+  outline: 1px solid color-mix(in srgb, var(--brand-600) 45%, transparent);
+  outline-offset: 4px;
+  background: linear-gradient(180deg, #17120f, #0e0b09);
+}
+
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--brand-400);
+  background: var(--color-bg);
+  transform: rotate(45deg);
+}
+
+.frame::before {
+  top: -6px;
+  left: -6px;
+}
+
+.frame::after {
+  right: -6px;
+  bottom: -6px;
+}
+
+/* Divisor ornamental (linha — estrela — linha). */
+.ornament {
+  display: block;
+  width: min(15rem, 70%);
+  height: auto;
+  color: var(--color-primary);
+}
+
+/* Ícones de linha (redes sociais e links). */
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font: inherit;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.btn-sm {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.btn-sm .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-lg {
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--font-size-lg);
+}
+
+.btn-secondary {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.btn-ghost:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-text);
+}
+
+/* Cards */
+.card {
+  display: block;
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-lg);
+}
+
+/* ========== Cabeçalho ========== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--brand-600);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  box-shadow: 0 4px 0 -3px color-mix(in srgb, var(--brand-600) 40%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  width: min(100% - var(--space-8), 72rem);
+  height: var(--header-height);
+  margin-inline: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--brand-100);
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.crest {
+  width: 2.25rem;
+  height: 2.75rem;
+  filter: drop-shadow(0 0 6px rgb(142 27 27 / 60%));
+}
+
+.shield {
+  fill: var(--blood-700);
+  stroke: var(--brand-400);
+  stroke-width: 1.5;
+}
+
+.cross {
+  stroke: var(--brand-100);
+  stroke-width: 3;
+  stroke-linecap: square;
+}
+
+.nav {
+  display: flex;
+  gap: var(--space-2);
+  margin-left: auto;
+  overflow-x: auto;
+}
+
+.nav a {
+  position: relative;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--transition-base);
+}
+
+.nav a::after {
+  content: '';
+  position: absolute;
+  right: var(--space-3);
+  bottom: 0;
+  left: var(--space-3);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand-400), transparent);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.nav a:hover {
+  color: var(--brand-100);
+}
+
+.nav a:hover::after {
+  opacity: 1;
+}
+
+/* ========== Estrutura das seções ========== */
+main > * {
+  display: block;
+  scroll-margin-top: var(--header-height);
+}
+
+.section {
+  position: relative;
+  width: min(100% - var(--space-8), 68rem);
+  margin-inline: auto;
+  padding-block: var(--space-12) calc(var(--space-12) * 1.5);
+}
+
+/* Linha dourada que se dissolve nas pontas, separando as seções. */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 10%;
+  left: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brand-600), transparent);
+}
+
+.section-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-10);
+  text-align: center;
+}
+
+.section-heading .eyebrow {
+  margin: 0;
+  color: var(--ember-500);
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.section-heading .title {
+  margin: 0;
+  color: var(--brand-100);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
+}
+
+/* ========== Abertura (hero) ========== */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--brand-600);
+  isolation: isolate;
+}
+
+/* Ilustração à direita, dissolvendo no fundo escuro à esquerda e embaixo. */
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.55;
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent), linear-gradient(0deg, transparent, #000 30%);
+  mask-composite: intersect;
+}
+
+/* Brasas subindo. Posição (--l), atraso (--d) e duração (--t) vêm do HTML. */
+.embers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.embers span {
+  position: absolute;
+  bottom: -10px;
+  left: var(--l);
+  width: 3px;
+  height: 3px;
+  border-radius: var(--radius-full);
+  background: var(--ember-500);
+  box-shadow: 0 0 8px 2px rgb(226 103 43 / 70%);
+  opacity: 0;
+  animation: rise var(--t) linear var(--d) infinite;
+}
+
+@keyframes rise {
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(40px, -80vh);
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100% - var(--space-8), 72rem);
+  min-height: min(calc(100vh - var(--header-height)), 44rem);
+  margin-inline: auto;
+  padding-block: var(--space-12);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 38rem;
+  text-align: center;
+}
+
+.intro p {
+  margin: 0;
+}
+
+.intro .name {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: var(--font-size-md);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.intro .role {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.intro .divider {
+  margin-block: var(--space-5);
+}
+
+.intro .headline,
+.intro .role {
+  text-shadow: 0 2px 10px rgb(0 0 0 / 90%);
+}
+
+.intro .headline {
+  font-size: var(--font-size-xl);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+/* Botão principal com moldura dupla, como uma placa de metal. */
+.seal {
+  border-color: var(--brand-400);
+  outline: 1px solid var(--brand-600);
+  outline-offset: 3px;
+  background: linear-gradient(180deg, #2a1f15, #120d09);
+  color: var(--brand-100);
+  font-family: var(--font-display);
+  font-size: var(--font-size-sm);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.seal:hover {
+  background: linear-gradient(180deg, var(--blood-500), var(--blood-700));
+  box-shadow: 0 0 22px rgb(226 103 43 / 35%);
+}
+
+/* ========== Capítulos ========== */
+.chapters-section {
+  width: min(100% - var(--space-8), 72rem);
+  margin-inline: auto;
+  padding-block: var(--space-12);
+}
+
+/* Linhas flexíveis centralizadas: a última linha fica sempre no meio. */
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapters > li {
+  flex: 1 1 min(17rem, 100%);
+  max-width: 22rem;
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  padding-bottom: var(--space-6);
+  color: var(--color-text);
+  text-align: center;
+  text-decoration: none;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.chapter:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.chapter img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 414 / 203;
+  object-fit: cover;
+  border-bottom: 1px solid var(--brand-600);
+  filter: saturate(0.9);
+  transition: filter var(--transition-base);
+}
+
+.chapter:hover img {
+  filter: saturate(1.15) brightness(1.08);
+}
+
+.chapter h2 {
+  margin: var(--space-5) var(--space-4) var(--space-2);
+  color: var(--brand-100);
+  font-size: var(--font-size-md);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.chapter .ornament {
+  width: 9rem;
+}
+
+.chapter p {
+  margin: var(--space-3) var(--space-5) 0;
+  color: var(--color-text-muted);
+}
+
+/* ========== Sobre ========== */
+.about {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  align-items: start;
+  gap: var(--space-12);
+}
+
+.bio p {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+}
+
+/* Letra capitular no primeiro parágrafo. */
+.bio p:first-child::first-letter {
+  float: left;
+  margin: 0.1em var(--space-2) 0 0;
+  color: var(--blood-500);
+  font-family: var(--font-display);
+  font-size: 3.4em;
+  line-height: 0.8;
+}
+
+.bio blockquote {
+  margin: var(--space-8) 0 0;
+  padding: var(--space-5) var(--space-6);
+  color: var(--brand-100);
+  font-size: var(--font-size-lg);
+  font-style: italic;
+}
+
+.seals {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* Medalhão com a foto de perfil (imagens/perfil.png). */
+.medallion {
+  width: 10rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid var(--brand-400);
+  border-radius: var(--radius-full);
+  outline: 1px solid var(--brand-600);
+  outline-offset: 5px;
+  /* Sem o arquivo, aparece só o medalhão vermelho (sem ícone de imagem quebrada). */
+  background:
+    url('../imagens/perfil.png') center / cover no-repeat,
+    radial-gradient(circle at 35% 30%, var(--blood-500), var(--blood-700) 60%, #1a0606);
+  box-shadow: var(--shadow-lg);
+}
+
+.highlights {
+  display: grid;
+  gap: var(--space-5);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.highlights li {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-5);
+}
+
+.highlights strong {
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  letter-spacing: 0.08em;
+}
+
+.highlights span {
+  color: var(--color-text-muted);
+}
+
+/* ========== Habilidades ========== */
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.groups > .card {
+  flex: 1 1 min(18rem, 100%);
+  max-width: 21rem;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills li {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  background: var(--color-primary-soft);
+  color: var(--brand-100);
+  font-size: var(--font-size-md);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.skills li:hover {
+  border-color: var(--blood-500);
+  color: var(--color-primary);
+}
+
+/* ========== Projetos ========== */
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.projects > .project {
+  flex: 1 1 min(18rem, 100%);
+  max-width: 21rem;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.project .numeral {
+  margin: 0;
+  color: var(--ember-500);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.project h3 {
+  margin: 0;
+  color: var(--brand-100);
+  font-size: var(--font-size-lg);
+}
+
+.project .description {
+  flex: 1;
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.06em;
+}
+
+.links {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+/* ========== Contato ========== */
+.contact-intro {
+  max-width: 40rem;
+  margin: 0 auto var(--space-10);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lg);
+  text-align: center;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts > li {
+  flex: 1 1 min(14rem, 100%);
+  max-width: 20rem;
+}
+
+.contacts a {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--transition-fast), transform var(--transition-base);
+}
+
+.contacts a:hover {
+  border-color: var(--brand-400);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border: 1px solid var(--brand-400);
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle at 35% 30%, var(--blood-500), var(--blood-700));
+  color: var(--brand-100);
+}
+
+.contacts a > span:last-child {
+  min-width: 0;
+}
+
+.contacts strong,
+.contacts small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.contacts strong {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+}
+
+.contacts small {
+  color: var(--color-text-muted);
+}
+
+/* ========== Rodapé ========== */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-10) var(--space-4);
+  border-top: 1px solid var(--brand-600);
+  background: rgb(0 0 0 / 35%);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer .ornament {
+  width: 10rem;
+}
+
+/* ========== Responsivo ========== */
+@media (max-width: 56rem) {
+  .cover {
+    width: 100%;
+    opacity: 0.35;
+    mask-image: linear-gradient(0deg, transparent, #000 40%);
+  }
+
+  .intro {
+    max-width: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  .brand-name {
+    display: none;
+  }
+
+  /* Menu quebra em linha centralizada em vez de ser cortado. */
+  .bar {
+    flex-direction: column;
+    gap: var(--space-1);
+    height: auto;
+    padding-block: var(--space-2);
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    margin-left: 0;
+    overflow: visible;
+  }
+
+  main > * {
+    scroll-margin-top: 6.5rem;
+  }
+
+  .about {
+    gap: var(--space-8);
+  }
+
+  .nav a {
+    padding-inline: var(--space-2);
+    font-size: var(--font-size-xs);
+    letter-spacing: 0.08em;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respeita quem prefere menos animação. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
