@@ -606,7 +606,7 @@ main > * {
   gap: var(--space-8);
 }
 
-/* Medalhão com a foto de perfil (imagens/perfil.png). */
+/* Medalhão com a foto de perfil (assets/img/perfil.png). */
 .medallion {
   width: 10rem;
   aspect-ratio: 1;
@@ -617,7 +617,7 @@ main > * {
   outline-offset: 5px;
   /* Sem o arquivo, aparece só o medalhão vermelho (sem ícone de imagem quebrada). */
   background:
-    url('../imagens/perfil.png') center / cover no-repeat,
+    url('../img/perfil.png') center / cover no-repeat,
     radial-gradient(circle at 35% 30%, var(--blood-500), var(--blood-700) 60%, #1a0606);
   box-shadow: var(--shadow-lg);
 }
