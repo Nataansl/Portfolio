@@ -217,7 +217,7 @@ a {
   color: var(--color-text);
 }
 
-/* Cards */
+/* Cartões */
 .card {
   display: block;
   padding: var(--space-6);
@@ -367,7 +367,7 @@ main > * {
   text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
 }
 
-/* ========== Abertura (hero) ========== */
+/* ========== Abertura ========== */
 .hero-section {
   position: relative;
   overflow: hidden;
@@ -375,7 +375,7 @@ main > * {
   isolation: isolate;
 }
 
-/* Ilustração à direita, dissolvendo no fundo escuro à esquerda e embaixo. */
+/* Ilustração de fundo, dissolvendo no escuro nas laterais e embaixo. */
 .cover {
   position: absolute;
   inset: 0;
@@ -882,22 +882,20 @@ main > * {
     overflow: visible;
   }
 
-  main > * {
-    scroll-margin-top: 6.5rem;
-  }
-
-  .about {
-    gap: var(--space-8);
-  }
-
   .nav a {
     padding-inline: var(--space-2);
     font-size: var(--font-size-xs);
     letter-spacing: 0.08em;
   }
 
+  /* Compensa o cabeçalho mais alto ao navegar pelas âncoras. */
+  main > * {
+    scroll-margin-top: 6.5rem;
+  }
+
   .about {
     grid-template-columns: 1fr;
+    gap: var(--space-8);
   }
 }
 
